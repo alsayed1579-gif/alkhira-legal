@@ -5,102 +5,325 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سياسة الخصوصية — تطبيق الخيرة القرآنية</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root {
+    --bg:           #F8F7F4;
+    --bg-elevated:  #FFFFFF;
+    --text-primary: #1C1C1E;
+    --text-secondary: #6C6C70;
+    --text-tertiary: #AEAEB2;
+    --separator:    #E5E5EA;
+    --accent:       #1C1C1E;
+    --link:         #3A7BD5;
+
+    --font: -apple-system, "SF Arabic", "Geeza Pro", "Tahoma", sans-serif;
+
+    --radius-sm:  12px;
+    --radius-md:  18px;
+    --radius-lg:  24px;
+
+    --space-xs:   8px;
+    --space-sm:   16px;
+    --space-md:   28px;
+    --space-lg:   48px;
+    --space-xl:   72px;
+
+    --transition: 0.25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg:           #1C1C1E;
+        --bg-elevated:  #2C2C2E;
+        --text-primary: #F2F2F7;
+        --text-secondary: #8E8E93;
+        --text-tertiary: #636366;
+        --separator:    #38383A;
+        --accent:       #F2F2F7;
+        --link:         #5E9FEF;
+    }
+}
+
+/* ─── Base ─────────────────────────────────────────────── */
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: -apple-system, "SF Arabic", "Geeza Pro", "Tahoma", sans-serif;
+    font-family: var(--font);
     direction: rtl;
-    background: #FAF7F0;
-    color: #1F2A26;
-    line-height: 1.8;
-    padding: 24px;
-    max-width: 800px;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.9;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.page {
+    max-width: 680px;
     margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
 }
+
+@media (max-width: 600px) {
+    .page { padding: var(--space-lg) var(--space-sm); }
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.page-header {
+    margin-bottom: var(--space-xl);
+}
+
+.app-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-md);
+}
+
 h1 {
-    font-size: 26px;
-    margin-bottom: 8px;
-    color: #0F4C3A;
-    border-bottom: 2px solid #D6B56D;
-    padding-bottom: 8px;
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
 }
-.date { color: #777; font-size: 14px; margin-bottom: 24px; }
-h2 {
-    font-size: 20px;
-    margin-top: 28px;
-    margin-bottom: 10px;
-    color: #0F4C3A;
-}
-p { margin-bottom: 12px; font-size: 16px; }
-ul { margin-right: 24px; margin-bottom: 12px; }
-li { margin-bottom: 6px; }
-a { color: #0F4C3A; text-decoration: underline; }
-.footer {
-    margin-top: 40px;
-    padding-top: 16px;
-    border-top: 1px solid #DDD;
-    color: #777;
+
+.meta {
     font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* ─── Lead paragraph ─────────────────────────────────────── */
+.lead {
+    font-size: 19px;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xl);
+    font-weight: 400;
+}
+
+/* ─── Sections ─────────────────────────────────────────────── */
+.section {
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--separator);
+}
+
+.section:first-of-type {
+    border-top: none;
+    padding-top: 0;
+}
+
+.section-number {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-xs);
+    display: block;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+p:last-child { margin-bottom: 0; }
+
+/* ─── List ─────────────────────────────────────────────── */
+ul {
+    list-style: none;
+    margin: var(--space-xs) 0 var(--space-sm);
+    padding: 0;
+}
+
+li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--separator);
+    font-size: 16px;
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+li:last-child { border-bottom: none; }
+
+li::before {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--text-tertiary);
+    margin-top: 9px;
+}
+
+/* ─── Note callout ─────────────────────────────────────── */
+.note {
+    background-color: var(--bg-elevated);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-top: var(--space-sm);
+    border: 1px solid var(--separator);
+}
+
+/* ─── Link ─────────────────────────────────────────────── */
+a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ─── Footer ─────────────────────────────────────────────── */
+.page-footer {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--separator);
     text-align: center;
 }
-@media (prefers-color-scheme: dark) {
-    body { background: #0B1526; color: #C8D8ED; }
-    h1, h2 { color: #D6B56D; }
-    .date, .footer { color: #8FAAC8; }
-    a { color: #D6B56D; }
+
+.footer-app-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
 }
+
+.footer-tagline {
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
 </style>
 </head>
 <body>
-    <h1>سياسة الخصوصية — تطبيق الخيرة القرآنية</h1>
-    <p class="date">آخر تحديث: 14 مايو 2026</p>
+<main class="page">
 
-    <p>تطبيق "الخيرة القرآنية" يحترم خصوصيتك بشكل كامل. هذه السياسة توضّح ما الذي نجمعه (لا شيء) وكيف نتعامل مع بياناتك.</p>
+    <!-- Header -->
+    <header class="page-header">
+        <span class="app-label">الخيرة القرآنية</span>
+        <h1>سياسة الخصوصية</h1>
+        <p class="meta">آخر تحديث: 14 مايو 2026</p>
+    </header>
 
-    <h2>1. البيانات التي نجمعها</h2>
-    <p>لا نجمع أي بيانات شخصية. لا حسابات، لا تسجيل دخول، لا اشتراكات.</p>
+    <!-- Lead -->
+    <p class="lead">
+        تطبيق "الخيرة القرآنية" يحترم خصوصيتك بشكل كامل. هذه السياسة توضّح ما الذي نجمعه وكيف نتعامل مع بياناتك — والجواب المختصر: لا شيء.
+    </p>
 
-    <h2>2. التخزين المحلي</h2>
-    <p>كل بياناتك (سجل الخيرات، الملاحظات الشخصية، الإعدادات) تُخزَّن محليًا على جهازك فقط باستخدام تخزين المتصفح (localStorage). لا تُرسَل لأي خادم خارجي.</p>
-
-    <h2>3. الصلاحيات</h2>
-    <p>التطبيق لا يطلب صلاحيات حساسة:</p>
-    <ul>
-        <li>لا كاميرا، لا ميكروفون</li>
-        <li>لا موقع جغرافي</li>
-        <li>لا جهات اتصال</li>
-        <li>لا تخزين خارجي (إلا عند تصدير PDF بإذن منك)</li>
-        <li>صلاحية الإنترنت تُستخدم فقط لتحميل قاعدة البيانات أول مرة، ثم يعمل التطبيق بدون اتصال</li>
-    </ul>
-
-    <h2>4. الإعلانات والمشتريات</h2>
-    <p>لا توجد إعلانات في التطبيق. لا مشتريات داخلية. لا متابعة سلوكية. لا تتبع.</p>
-
-    <h2>5. خدمات الطرف الثالث</h2>
-    <p>لا نستخدم أي SDK طرف ثالث (لا Firebase، لا Google Analytics، لا AdMob، لا Crashlytics).</p>
-
-    <h2>6. حذف البيانات</h2>
-    <p>يمكنك حذف كل بياناتك في أي وقت بإحدى الطريقتين:</p>
-    <ul>
-        <li>من إعدادات التطبيق → "مسح سجل الخيرات"</li>
-        <li>بإزالة التطبيق من جهازك</li>
-    </ul>
-
-    <h2>7. الأطفال</h2>
-    <p>التطبيق آمن لكل الأعمار. لا يحتوي على محتوى غير لائق أو مخالف للقيم الإسلامية.</p>
-
-    <h2>8. المحتوى الديني</h2>
-    <p>يحتوي التطبيق على نتائج خيرة قرآنية بحسب تصنيف سماحة آية الله العظمى السيد محمد تقي المدرسي (حفظه الله). التطبيق وسيلة استئناس، ولا يغني عن مراجعة أهل العلم في المسائل الشرعية.</p>
-
-    <h2>9. التغييرات على هذه السياسة</h2>
-    <p>لو تغيّرت هذه السياسة لاحقًا، سيُحدَّث تاريخ "آخر تحديث" أعلى الصفحة، ويُعلَن التغيير ضمن تحديث التطبيق.</p>
-
-    <h2>10. التواصل</h2>
-    <p>للاستفسارات أو الملاحظات:</p>
-    <p><a href="mailto:alsayed1579@gmail.com">alsayed1579@gmail.com</a></p>
-
-    <div class="footer">
-        تطبيق الخيرة القرآنية &mdash; AlSayed<br>
-        صُمِّم لخدمة المؤمنين 🤲
+    <!-- Sections -->
+    <div class="section">
+        <span class="section-number">01</span>
+        <h2>البيانات التي نجمعها</h2>
+        <p>لا نجمع أي بيانات شخصية. لا حسابات، لا تسجيل دخول، لا اشتراكات.</p>
     </div>
+
+    <div class="section">
+        <span class="section-number">02</span>
+        <h2>التخزين المحلي</h2>
+        <p>كل بياناتك — سجل الخيرات، الملاحظات الشخصية، الإعدادات — تُخزَّن محليًا على جهازك فقط باستخدام تخزين المتصفح. لا تُرسَل لأي خادم خارجي.</p>
+    </div>
+
+    <div class="section">
+        <span class="section-number">03</span>
+        <h2>الصلاحيات</h2>
+        <p>التطبيق لا يطلب صلاحيات حساسة:</p>
+        <ul>
+            <li>لا كاميرا، لا ميكروفون</li>
+            <li>لا موقع جغرافي</li>
+            <li>لا جهات اتصال</li>
+            <li>لا تخزين خارجي — إلا عند تصدير PDF بإذن صريح منك</li>
+            <li>صلاحية الإنترنت تُستخدم فقط لتحميل قاعدة البيانات أول مرة، ثم يعمل التطبيق بدون اتصال</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <span class="section-number">04</span>
+        <h2>الإعلانات والمشتريات</h2>
+        <p>لا توجد إعلانات في التطبيق. لا مشتريات داخلية. لا متابعة سلوكية. لا تتبع.</p>
+    </div>
+
+    <div class="section">
+        <span class="section-number">05</span>
+        <h2>خدمات الطرف الثالث</h2>
+        <p>لا نستخدم أي SDK طرف ثالث — لا Firebase، لا Google Analytics، لا AdMob، لا Crashlytics.</p>
+    </div>
+
+    <div class="section">
+        <span class="section-number">06</span>
+        <h2>حذف البيانات</h2>
+        <p>يمكنك حذف كل بياناتك في أي وقت:</p>
+        <ul>
+            <li>من إعدادات التطبيق ← "مسح سجل الخيرات"</li>
+            <li>بإزالة التطبيق من جهازك</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <span class="section-number">07</span>
+        <h2>الأطفال</h2>
+        <p>التطبيق آمن لكل الأعمار. لا يحتوي على محتوى غير لائق أو مخالف للقيم الإسلامية.</p>
+    </div>
+
+    <div class="section">
+        <span class="section-number">08</span>
+        <h2>المحتوى الديني</h2>
+        <p>يحتوي التطبيق على نتائج خيرة قرآنية بحسب تصنيف سماحة آية الله العظمى السيد محمد تقي المدرسي (حفظه الله).</p>
+        <div class="note">
+            التطبيق وسيلة استئناس، ولا يغني عن مراجعة أهل العلم في المسائل الشرعية.
+        </div>
+    </div>
+
+    <div class="section">
+        <span class="section-number">09</span>
+        <h2>التغييرات على هذه السياسة</h2>
+        <p>لو تغيّرت هذه السياسة لاحقًا، سيُحدَّث تاريخ "آخر تحديث" أعلى الصفحة، ويُعلَن التغيير ضمن تحديث التطبيق.</p>
+    </div>
+
+    <div class="section">
+        <span class="section-number">10</span>
+        <h2>التواصل</h2>
+        <p>للاستفسارات أو الملاحظات: <a href="mailto:alsayed1579@gmail.com">alsayed1579@gmail.com</a></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+        <p class="footer-app-name">تطبيق الخيرة القرآنية</p>
+        <p class="footer-tagline">صُمِّم لخدمة المؤمنين</p>
+    </footer>
+
+</main>
 </body>
 </html>
